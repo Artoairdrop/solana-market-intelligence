@@ -1,0 +1,19 @@
+{
+  "name": "solana-market-intelligence-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CoinGecko-powered Solana ecosystem market research agent",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "check": "node --check src/index.js",
+    "verify:mints": "node scripts/verify-solana-mints.js",
+    "enrich": "node scripts/enrich-report.js",
+    "analyze": "node scripts/analyze-market.js",
+    "historical": "node scripts/historical-analysis.js",
+    "dashboard": "node scripts/dashboard-server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7"
+  }
+}
