@@ -35,8 +35,8 @@ Solana Market Intelligence combines CoinGecko market data with Solana mainnet ac
 ## Installation
 
 ```bash
-git clone YOUR_REPOSITORY_URL
-cd solana-market-agent-ready
+git clone https://github.com/Artoairdrop/solana-market-intelligence.git
+cd solana-market-intelligence
 npm install
 cp .env.example .env
 ```
