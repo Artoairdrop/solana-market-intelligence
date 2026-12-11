@@ -177,6 +177,24 @@ footer { color:var(--muted); font-size:12px; margin-top:25px; line-height:1.6 }
 let data;
 
 const el = id => document.getElementById(id);
+
+// Escape semua data eksternal sebelum dimasukkan ke HTML.
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function safeFixed(value, digits) {
+  const number = Number(value);
+  return value == null || !Number.isFinite(number)
+    ? "N/A"
+    : number.toFixed(digits);
+}
 const fmt = (v, digits=2) =>
   v == null || !Number.isFinite(Number(v)) ? "N/A" :
   Number(v).toLocaleString("en-US",{maximumFractionDigits:digits});
@@ -193,17 +211,19 @@ const money = v => {
 const pct = v => v == null ? "N/A" : fmt(v) + "%";
 
 function metric(label,value,detail="") {
-  return `<div class="card"><div class="muted">${label}</div>
-    <div class="metric">${value}</div><div class="muted">${detail}</div></div>`;
+  return `<div class="card"><div class="muted">${escapeHTML(label)}</div>
+    <div class="metric">${escapeHTML(value)}</div><div class="muted">${escapeHTML(detail)}</div></div>`;
 }
 
 function bars(target, rows, positive) {
-  const max = Math.max(1,...rows.map(a=>Math.abs(a.change_24h_percent||0)));
+  rows = Array.isArray(rows) ? rows : [];
+  const max = Math.max(1,...rows.map(a=>Math.abs(Number(a.change_24h_percent)||0)));
   el(target).innerHTML = rows.map(a => {
-    const v = a.change_24h_percent || 0;
+    const raw = Number(a.change_24h_percent);
+    const v = Number.isFinite(raw) ? raw : 0;
     const width = Math.max(2,Math.abs(v)/max*100);
     return `<div class="bar-row">
-      <strong>${a.symbol}</strong>
+      <strong>${escapeHTML(a.symbol)}</strong>
       <div class="bar-bg"><div class="bar ${positive?'positive':'negative'}"
       style="width:${width}%"></div></div>
       <span>${pct(v)}</span></div>`;
@@ -213,9 +233,9 @@ function bars(target, rows, positive) {
 function renderAnomalies() {
   const rows = data.anomaly_watchlist || [];
   el("anomalies").innerHTML = rows.map(a => `
-    <tr><td><strong>${a.name} (${a.symbol})</strong></td>
+    <tr><td><strong>${escapeHTML(a.name)} (${escapeHTML(a.symbol)})</strong></td>
     <td>${pct(a.change_24h_percent)}</td>
-    <td>${a.anomaly_flags.map(f=>`<span class="tag warn">${f}</span>`).join(" · ")}</td></tr>
+    <td>${(Array.isArray(a.anomaly_flags) ? a.anomaly_flags : []).map(f=>`<span class="tag warn">${escapeHTML(f)}</span>`).join(" · ")}</td></tr>
   `).join("") || `<tr><td colspan="3">Tidak ada anomali.</td></tr>`;
 }
 
@@ -240,7 +260,7 @@ function renderAssets() {
       status==="native_asset_no_mint_required" ? "blue" : "bad";
     const change = a.change_24h_percent;
     return `<tr>
-      <td><strong>${a.name}</strong> <span class="muted">${a.symbol}</span></td>
+      <td><strong>${escapeHTML(a.name)}</strong> <span class="muted">${escapeHTML(a.symbol)}</span></td>
       <td>${money(a.price_usd)}</td>
       <td class="${change>0?'green':change<0?'red':''}">${pct(change)}</td>
       <td>${money(a.volume_24h_usd)}</td>
@@ -256,9 +276,9 @@ let historicalData = null;
 function renderHistorical() {
   const assets = historicalData.assets || [];
   const select = document.getElementById("historical-select");
-  select.innerHTML = assets.map(a => "<option value=\"" + a.id + "\">" + a.name + " (" + a.symbol + ")</option>").join("");
+  select.innerHTML = assets.map(a => "<option value=\"" + escapeHTML(a.id) + "\">" + escapeHTML(a.name) + " (" + escapeHTML(a.symbol) + ")</option>").join("");
   document.getElementById("historical-table").innerHTML = assets.map(a =>
-    "<tr><td>" + a.name + " (" + a.symbol + ")</td><td>" + (a.price_change_7d_percent == null ? "N/A" : a.price_change_7d_percent.toFixed(2) + "%") + "</td><td>" + (a.daily_return_stddev_percent == null ? "N/A" : a.daily_return_stddev_percent.toFixed(3) + "%") + "</td></tr>"
+    "<tr><td>" + escapeHTML(a.name) + " (" + escapeHTML(a.symbol) + ")</td><td>" + safeFixed(a.price_change_7d_percent, 2) + (a.price_change_7d_percent == null || !Number.isFinite(Number(a.price_change_7d_percent)) ? "" : "%") + "</td><td>" + safeFixed(a.daily_return_stddev_percent, 3) + (a.daily_return_stddev_percent == null || !Number.isFinite(Number(a.daily_return_stddev_percent)) ? "" : "%") + "</td></tr>"
   ).join("");
   drawHistorical();
 }
@@ -266,7 +286,8 @@ function drawHistorical() {
   const a = historicalData.assets.find(x => x.id === document.getElementById("historical-select").value);
   if (!a || !a.historical_prices.length) return;
   const p = a.historical_prices;
-  const vals = p.map(x => Number(x.price_usd));
+  const vals = p.map(x => Number(x.price_usd)).filter(Number.isFinite);
+  if (!vals.length) return;
   const lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
   const pts = vals.map((v,i) => (12 + i*676/Math.max(1,vals.length-1)) + "," + (190 - (v-lo)/span*165)).join(" ");
   document.getElementById("historical-chart").innerHTML = "<svg viewBox=\"0 0 700 210\" width=\"100%\"><polyline points=\"" + pts + "\" fill=\"none\" stroke=\"#79aaff\" stroke-width=\"3\"/></svg>";
