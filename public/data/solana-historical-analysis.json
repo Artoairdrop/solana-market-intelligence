@@ -1,0 +1,896 @@
+{
+  "generated_at": "2026-12-11T11:35:39.431Z",
+  "project": "Solana Market Intelligence",
+  "data_source": "CoinGecko Pro API",
+  "period": "7 days",
+  "requested_assets": 20,
+  "successful_assets": 20,
+  "failed_assets": 0,
+  "methodology": {
+    "seven_day_change": "Persentase perubahan dari harga observasi pertama ke terakhir.",
+    "daily_return_stddev": "Simpangan baku sampel dari perubahan persentase antarobservasi harian; bukan volatilitas tahunan."
+  },
+  "assets": [
+    {
+      "id": "tether",
+      "name": "Tether",
+      "symbol": "USDT",
+      "price_now_usd": 0.9995363869103039,
+      "price_change_7d_percent": 0.029837304365482643,
+      "daily_return_stddev_percent": 0.037124167685138404,
+      "observations": 8,
+      "historical_prices": [
+        {
+          "timestamp": 1796428800000,
+          "price_usd": 0.9992382411549542
+        },
+        {
+          "timestamp": 1796515200000,
+          "price_usd": 0.9991367663169298
+        },
+        {
+          "timestamp": 1796601600000,
+          "price_usd": 0.9993104720631759
+        },
+        {
+          "timestamp": 1796688000000,
+          "price_usd": 0.9994758604764477
+        },
+        {
+          "timestamp": 1796774400000,
+          "price_usd": 0.999369945166317
+        },
+        {
+          "timestamp": 1796860800000,
+          "price_usd": 0.9999643645951989
+        },
+        {
+          "timestamp": 1796947200000,
+          "price_usd": 0.9993534624773651
+        },
+        {
+          "timestamp": 1796988830000,
+          "price_usd": 0.9995363869103039
+        }
+      ],
+      "source": "CoinGecko Pro API"
+    },
+    {
+      "id": "usd-coin",
+      "name": "USDC",
+      "symbol": "USDC",
+      "price_now_usd": 0.9997095418546382,
+      "price_change_7d_percent": -0.012205597802074595,
+      "daily_return_stddev_percent": 0.020471835315803207,
+      "observations": 8,
+      "historical_prices": [
+        {
+          "timestamp": 1796428800000,
+          "price_usd": 0.9998315772756586
+        },
+        {
+          "timestamp": 1796515200000,
+          "price_usd": 0.9996102152773172
+        },
+        {
+          "timestamp": 1796601600000,
+          "price_usd": 0.999671358847949
+        },
+        {
+          "timestamp": 1796688000000,
+          "price_usd": 0.9997960255131166
+        },
+        {
+          "timestamp": 1796774400000,
+          "price_usd": 0.9996976247150456
+        },
+        {
+          "timestamp": 1796860800000,
+          "price_usd": 0.9999823034664463
+        },
+        {
+          "timestamp": 1796947200000,
+          "price_usd": 0.9996766751169089
+        },
+        {
+          "timestamp": 1796988820000,
+          "price_usd": 0.9997095418546382
+        }
+      ],
+      "source": "CoinGecko Pro API"
+    },
+    {
+      "id": "solana",
+      "name": "Solana",
+      "symbol": "SOL",
+      "price_now_usd": 57.3544567368058,
+      "price_change_7d_percent": -0.3209011934907323,
+      "daily_return_stddev_percent": 5.010091590369429,
+      "observations": 8,
+      "historical_prices": [
+        {
+          "timestamp": 1796428800000,
+          "price_usd": 57.53910039670265
+        },
+        {
+          "timestamp": 1796515200000,
+          "price_usd": 56.5745236876818
+        },
+        {
+          "timestamp": 1796601600000,
+          "price_usd": 61.148896471788454
+        },
+        {
+          "timestamp": 1796688000000,
+          "price_usd": 59.16416843589594
+        },
+        {
+          "timestamp": 1796774400000,
+          "price_usd": 59.685730698323255
+        },
+        {
+          "timestamp": 1796860800000,
+          "price_usd": 62.36208739019258
+        },
+        {
+          "timestamp": 1796947200000,
+          "price_usd": 57.954418184237866
+        },
+        {
+          "timestamp": 1796988830000,
+          "price_usd": 57.3544567368058
+        }
+      ],
+      "source": "CoinGecko Pro API"
+    },
+    {
+      "id": "usds",
+      "name": "USDS",
+      "symbol": "USDS",
+      "price_now_usd": 1.0000441943266787,
+      "price_change_7d_percent": -0.044797364368308966,
+      "daily_return_stddev_percent": 0.01939856411827704,
+      "observations": 8,
+      "historical_prices": [
+        {
+          "timestamp": 1796428800000,
+          "price_usd": 1.0004923885474535
+        },
+        {
+          "timestamp": 1796515200000,
+          "price_usd": 1.0000117168518565
+        },
+        {
+          "timestamp": 1796601600000,
+          "price_usd": 0.9999954852779736
+        },
+        {
+          "timestamp": 1796688000000,
+          "price_usd": 1.0000532628367782
+        },
+        {
+          "timestamp": 1796774400000,
+          "price_usd": 1.000039362004297
+        },
+        {
+          "timestamp": 1796860800000,
+          "price_usd": 0.9999672696352149
+        },
+        {
+          "timestamp": 1796947200000,
+          "price_usd": 0.9999293208276785
+        },
+        {
+          "timestamp": 1796988840000,
+          "price_usd": 1.0000441943266787
+        }
+      ],
+      "source": "CoinGecko Pro API"
+    },
+    {
+      "id": "wrapped-bitcoin",
+      "name": "Wrapped Bitcoin",
+      "symbol": "WBTC",
+      "price_now_usd": 46969.53883447576,
+      "price_change_7d_percent": 4.015575750141544,
+      "daily_return_stddev_percent": 5.514747008606957,
+      "observations": 8,
+      "historical_prices": [
+        {
+          "timestamp": 1796428800000,
+          "price_usd": 45156.25520095421
+        },
+        {
+          "timestamp": 1796515200000,
+          "price_usd": 42999.63244028706
+        },
+        {
+          "timestamp": 1796601600000,
+          "price_usd": 46461.7266393557
+        },
+        {
+          "timestamp": 1796688000000,
+          "price_usd": 47517.24853409521
+        },
+        {
+          "timestamp": 1796774400000,
+          "price_usd": 47310.26368589684
+        },
+        {
+          "timestamp": 1796860800000,
+          "price_usd": 50460.56981834619
+        },
+        {
+          "timestamp": 1796947200000,
+          "price_usd": 46945.87494399104
+        },
+        {
+          "timestamp": 1796988840000,
+          "price_usd": 46969.53883447576
+        }
+      ],
+      "source": "CoinGecko Pro API"
+    },
+    {
+      "id": "chainlink",
+      "name": "Chainlink",
+      "symbol": "LINK",
+      "price_now_usd": 7.0895215661043585,
+      "price_change_7d_percent": -6.159395478550943,
+      "daily_return_stddev_percent": 3.4998594094824718,
+      "observations": 8,
+      "historical_prices": [
+        {
+          "timestamp": 1796428800000,
+          "price_usd": 7.554854960982176
+        },
+        {
+          "timestamp": 1796515200000,
+          "price_usd": 7.270903518736297
+        },
+        {
+          "timestamp": 1796601600000,
+          "price_usd": 7.545401255385194
+        },
+        {
+          "timestamp": 1796688000000,
+          "price_usd": 7.42116932430103
+        },
+        {
+          "timestamp": 1796774400000,
+          "price_usd": 7.268638431173913
+        },
+        {
+          "timestamp": 1796860800000,
+          "price_usd": 7.5589980776131505
+        },
+        {
+          "timestamp": 1796947200000,
+          "price_usd": 7.174284923962456
+        },
+        {
+          "timestamp": 1796988840000,
+          "price_usd": 7.0895215661043585
+        }
+      ],
+      "source": "CoinGecko Pro API"
+    },
+    {
+      "id": "coinbase-wrapped-btc",
+      "name": "Coinbase Wrapped BTC",
+      "symbol": "CBBTC",
+      "price_now_usd": 46905.97919990461,
+      "price_change_7d_percent": 5.719008028151778,
+      "daily_return_stddev_percent": 5.123157403114584,
+      "observations": 8,
+      "historical_prices": [
+        {
+          "timestamp": 1796428800000,
+          "price_usd": 44368.53889833517
+        },
+        {
+          "timestamp": 1796515200000,
+          "price_usd": 43051.92724158653
+        },
+        {
+          "timestamp": 1796601600000,
+          "price_usd": 46390.52550998014
+        },
+        {
+          "timestamp": 1796688000000,
+          "price_usd": 47633.81166626466
+        },
+        {
+          "timestamp": 1796774400000,
+          "price_usd": 47262.63753641002
+        },
+        {
+          "timestamp": 1796860800000,
+          "price_usd": 50292.38128592791
+        },
+        {
+          "timestamp": 1796947200000,
+          "price_usd": 46902.10507152678
+        },
+        {
+          "timestamp": 1796988840000,
+          "price_usd": 46905.97919990461
+        }
+      ],
+      "source": "CoinGecko Pro API"
+    },
+    {
+      "id": "ethena-usde",
+      "name": "Ethena USDe",
+      "symbol": "USDE",
+      "price_now_usd": 0.9993366670382905,
+      "price_change_7d_percent": 0.023772871811954095,
+      "daily_return_stddev_percent": 0.03596581188461578,
+      "observations": 8,
+      "historical_prices": [
+        {
+          "timestamp": 1796428800000,
+          "price_usd": 0.9990991524774977
+        },
+        {
+          "timestamp": 1796515200000,
+          "price_usd": 0.9989035016399458
+        },
+        {
+          "timestamp": 1796601600000,
+          "price_usd": 0.9992479389574793
+        },
+        {
+          "timestamp": 1796688000000,
+          "price_usd": 0.9992723412593215
+        },
+        {
+          "timestamp": 1796774400000,
+          "price_usd": 0.9995541285671905
+        },
+        {
+          "timestamp": 1796860800000,
+          "price_usd": 1.000041031779879
+        },
+        {
+          "timestamp": 1796947200000,
+          "price_usd": 0.9995134909025508
+        },
+        {
+          "timestamp": 1796988840000,
+          "price_usd": 0.9993366670382905
+        }
+      ],
+      "source": "CoinGecko Pro API"
+    },
+    {
+      "id": "global-dollar",
+      "name": "Global Dollar",
+      "symbol": "USDG",
+      "price_now_usd": 1.0000883473065079,
+      "price_change_7d_percent": 0.014827659272459527,
+      "daily_return_stddev_percent": 0.016318489576528126,
+      "observations": 8,
+      "historical_prices": [
+        {
+          "timestamp": 1796428800000,
+          "price_usd": 0.9999400795985762
+        },
+        {
+          "timestamp": 1796515200000,
+          "price_usd": 1.0001741262689503
+        },
+        {
+          "timestamp": 1796601600000,
+          "price_usd": 1.0000914210881569
+        },
+        {
+          "timestamp": 1796688000000,
+          "price_usd": 1.0001124551402678
+        },
+        {
+          "timestamp": 1796774400000,
+          "price_usd": 1.0000683666676171
+        },
+        {
+          "timestamp": 1796860800000,
+          "price_usd": 1.00027077795149
+        },
+        {
+          "timestamp": 1796947200000,
+          "price_usd": 1.0000357977045928
+        },
+        {
+          "timestamp": 1796988840000,
+          "price_usd": 1.0000883473065079
+        }
+      ],
+      "source": "CoinGecko Pro API"
+    },
+    {
+      "id": "paypal-usd",
+      "name": "PayPal USD",
+      "symbol": "PYUSD",
+      "price_now_usd": 1.0000360435902385,
+      "price_change_7d_percent": -0.05063088868133853,
+      "daily_return_stddev_percent": 0.024130092162592483,
+      "observations": 8,
+      "historical_prices": [
+        {
+          "timestamp": 1796428800000,
+          "price_usd": 1.0005426272140325
+        },
+        {
+          "timestamp": 1796515200000,
+          "price_usd": 0.9999607393666547
+        },
+        {
+          "timestamp": 1796601600000,
+          "price_usd": 1.0000253369989223
+        },
+        {
+          "timestamp": 1796688000000,
+          "price_usd": 1.0000237558141287
+        },
+        {
+          "timestamp": 1796774400000,
+          "price_usd": 1.0001175989210898
+        },
+        {
+          "timestamp": 1796860800000,
+          "price_usd": 1.0000245882105483
+        },
+        {
+          "timestamp": 1796947200000,
+          "price_usd": 0.9999162015419072
+        },
+        {
+          "timestamp": 1796988840000,
+          "price_usd": 1.0000360435902385
+        }
+      ],
+      "source": "CoinGecko Pro API"
+    },
+    {
+      "id": "hashnote-usyc",
+      "name": "Circle USYC",
+      "symbol": "USYC",
+      "price_now_usd": 1.146620225835676,
+      "price_change_7d_percent": 0.027932237436339383,
+      "daily_return_stddev_percent": 0.0050799556013614595,
+      "observations": 8,
+      "historical_prices": [
+        {
+          "timestamp": 1796428800000,
+          "price_usd": 1.146300038587165
+        },
+        {
+          "timestamp": 1796515200000,
+          "price_usd": 1.146300038587165
+        },
+        {
+          "timestamp": 1796601600000,
+          "price_usd": 1.146300038587165
+        },
+        {
+          "timestamp": 1796688000000,
+          "price_usd": 1.1462965556655516
+        },
+        {
+          "timestamp": 1796774400000,
+          "price_usd": 1.1464001963382147
+        },
+        {
+          "timestamp": 1796860800000,
+          "price_usd": 1.1465143861666454
+        },
+        {
+          "timestamp": 1796947200000,
+          "price_usd": 1.146620225835676
+        },
+        {
+          "timestamp": 1796988840000,
+          "price_usd": 1.146620225835676
+        }
+      ],
+      "source": "CoinGecko Pro API"
+    },
+    {
+      "id": "ondo-us-dollar-yield",
+      "name": "Ondo US Dollar Yield",
+      "symbol": "USDY",
+      "price_now_usd": 1.15435032447523,
+      "price_change_7d_percent": -0.12110624957099199,
+      "daily_return_stddev_percent": 0.10711149278285985,
+      "observations": 8,
+      "historical_prices": [
+        {
+          "timestamp": 1796428800000,
+          "price_usd": 1.155750009966717
+        },
+        {
+          "timestamp": 1796515200000,
+          "price_usd": 1.1543643558305459
+        },
+        {
+          "timestamp": 1796601600000,
+          "price_usd": 1.1549246486433793
+        },
+        {
+          "timestamp": 1796688000000,
+          "price_usd": 1.155561407873485
+        },
+        {
+          "timestamp": 1796774400000,
+          "price_usd": 1.1544080070241127
+        },
+        {
+          "timestamp": 1796860800000,
+          "price_usd": 1.1547688045583964
+        },
+        {
+          "timestamp": 1796947200000,
+          "price_usd": 1.1529365242903347
+        },
+        {
+          "timestamp": 1796988850000,
+          "price_usd": 1.15435032447523
+        }
+      ],
+      "source": "CoinGecko Pro API"
+    },
+    {
+      "id": "usd1-wlfi",
+      "name": "USD1",
+      "symbol": "USD1",
+      "price_now_usd": 0.9990206998693075,
+      "price_change_7d_percent": 0.07045071984573172,
+      "daily_return_stddev_percent": 0.03173412706413264,
+      "observations": 8,
+      "historical_prices": [
+        {
+          "timestamp": 1796428800000,
+          "price_usd": 0.998317378090098
+        },
+        {
+          "timestamp": 1796515200000,
+          "price_usd": 0.9987676759774516
+        },
+        {
+          "timestamp": 1796601600000,
+          "price_usd": 0.9989645528081522
+        },
+        {
+          "timestamp": 1796688000000,
+          "price_usd": 0.9987942391327477
+        },
+        {
+          "timestamp": 1796774400000,
+          "price_usd": 0.9991234070451633
+        },
+        {
+          "timestamp": 1796860800000,
+          "price_usd": 0.999152309793042
+        },
+        {
+          "timestamp": 1796947200000,
+          "price_usd": 0.9987089574343161
+        },
+        {
+          "timestamp": 1796988850000,
+          "price_usd": 0.9990206998693075
+        }
+      ],
+      "source": "CoinGecko Pro API"
+    },
+    {
+      "id": "blackrock-usd-institutional-digital-liquidity-fund",
+      "name": "BlackRock USD Institutional Digital Liquidity Fund",
+      "symbol": "BUIDL",
+      "price_now_usd": 1,
+      "price_change_7d_percent": 0,
+      "daily_return_stddev_percent": 6.409875621278548e-15,
+      "observations": 8,
+      "historical_prices": [
+        {
+          "timestamp": 1796428800000,
+          "price_usd": 1
+        },
+        {
+          "timestamp": 1796515200000,
+          "price_usd": 1
+        },
+        {
+          "timestamp": 1796601600000,
+          "price_usd": 1
+        },
+        {
+          "timestamp": 1796688000000,
+          "price_usd": 1
+        },
+        {
+          "timestamp": 1796774400000,
+          "price_usd": 1
+        },
+        {
+          "timestamp": 1796860800000,
+          "price_usd": 1
+        },
+        {
+          "timestamp": 1796947200000,
+          "price_usd": 0.9999999999999999
+        },
+        {
+          "timestamp": 1796988850000,
+          "price_usd": 1
+        }
+      ],
+      "source": "CoinGecko Pro API"
+    },
+    {
+      "id": "pax-gold",
+      "name": "PAX Gold",
+      "symbol": "PAXG",
+      "price_now_usd": 3708.212230299317,
+      "price_change_7d_percent": -1.1374770128641152,
+      "daily_return_stddev_percent": 1.9410415530954417,
+      "observations": 8,
+      "historical_prices": [
+        {
+          "timestamp": 1796428800000,
+          "price_usd": 3750.8776007889605
+        },
+        {
+          "timestamp": 1796515200000,
+          "price_usd": 3750.7167143380993
+        },
+        {
+          "timestamp": 1796601600000,
+          "price_usd": 3780.659273381841
+        },
+        {
+          "timestamp": 1796688000000,
+          "price_usd": 3756.05112162039
+        },
+        {
+          "timestamp": 1796774400000,
+          "price_usd": 3731.3472372507526
+        },
+        {
+          "timestamp": 1796860800000,
+          "price_usd": 3799.081363261778
+        },
+        {
+          "timestamp": 1796947200000,
+          "price_usd": 3649.912984667068
+        },
+        {
+          "timestamp": 1796988860000,
+          "price_usd": 3708.212230299317
+        }
+      ],
+      "source": "CoinGecko Pro API"
+    },
+    {
+      "id": "open-usd",
+      "name": "Open USD",
+      "symbol": "OUSD",
+      "price_now_usd": 0.9995297578505177,
+      "price_change_7d_percent": 0.08678371622724995,
+      "daily_return_stddev_percent": 0.11718236169852074,
+      "observations": 8,
+      "historical_prices": [
+        {
+          "timestamp": 1796428800000,
+          "price_usd": 0.998663080916309
+        },
+        {
+          "timestamp": 1796515200000,
+          "price_usd": 1.0010153080870807
+        },
+        {
+          "timestamp": 1796601600000,
+          "price_usd": 0.9996460842100683
+        },
+        {
+          "timestamp": 1796688000000,
+          "price_usd": 0.9997992626679869
+        },
+        {
+          "timestamp": 1796774400000,
+          "price_usd": 1.0004436738626183
+        },
+        {
+          "timestamp": 1796860800000,
+          "price_usd": 0.9999181516652248
+        },
+        {
+          "timestamp": 1796947200000,
+          "price_usd": 0.9994608172862268
+        },
+        {
+          "timestamp": 1796988840000,
+          "price_usd": 0.9995297578505177
+        }
+      ],
+      "source": "CoinGecko Pro API"
+    },
+    {
+      "id": "aave",
+      "name": "Aave",
+      "symbol": "AAVE",
+      "price_now_usd": 89.22103230508287,
+      "price_change_7d_percent": 15.668995205182581,
+      "daily_return_stddev_percent": 4.99463399702402,
+      "observations": 8,
+      "historical_prices": [
+        {
+          "timestamp": 1796428800000,
+          "price_usd": 77.13478633303222
+        },
+        {
+          "timestamp": 1796515200000,
+          "price_usd": 76.37117221956963
+        },
+        {
+          "timestamp": 1796601600000,
+          "price_usd": 85.2372539430351
+        },
+        {
+          "timestamp": 1796688000000,
+          "price_usd": 84.97708715290752
+        },
+        {
+          "timestamp": 1796774400000,
+          "price_usd": 88.58407372008652
+        },
+        {
+          "timestamp": 1796860800000,
+          "price_usd": 92.66096000421514
+        },
+        {
+          "timestamp": 1796947200000,
+          "price_usd": 90.09513667828116
+        },
+        {
+          "timestamp": 1796988860000,
+          "price_usd": 89.22103230508287
+        }
+      ],
+      "source": "CoinGecko Pro API"
+    },
+    {
+      "id": "ethena",
+      "name": "Ethena",
+      "symbol": "ENA",
+      "price_now_usd": 0.09614136126407294,
+      "price_change_7d_percent": 13.069434392325096,
+      "daily_return_stddev_percent": 11.10037542462193,
+      "observations": 8,
+      "historical_prices": [
+        {
+          "timestamp": 1796428800000,
+          "price_usd": 0.08502860369008691
+        },
+        {
+          "timestamp": 1796515200000,
+          "price_usd": 0.08851003681780631
+        },
+        {
+          "timestamp": 1796601600000,
+          "price_usd": 0.09181064353757853
+        },
+        {
+          "timestamp": 1796688000000,
+          "price_usd": 0.08826997058613249
+        },
+        {
+          "timestamp": 1796774400000,
+          "price_usd": 0.10975326595345507
+        },
+        {
+          "timestamp": 1796860800000,
+          "price_usd": 0.10042624926689807
+        },
+        {
+          "timestamp": 1796947200000,
+          "price_usd": 0.09305892832414576
+        },
+        {
+          "timestamp": 1796988850000,
+          "price_usd": 0.09614136126407294
+        }
+      ],
+      "source": "CoinGecko Pro API"
+    },
+    {
+      "id": "usdgo",
+      "name": "USDGO",
+      "symbol": "USDGO",
+      "price_now_usd": 1.0000813445271641,
+      "price_change_7d_percent": -0.015244436433360162,
+      "daily_return_stddev_percent": 0.015483238630251504,
+      "observations": 8,
+      "historical_prices": [
+        {
+          "timestamp": 1796428800000,
+          "price_usd": 1.0002338245367306
+        },
+        {
+          "timestamp": 1796515200000,
+          "price_usd": 1.0002724715750013
+        },
+        {
+          "timestamp": 1796601600000,
+          "price_usd": 1.0001400022062474
+        },
+        {
+          "timestamp": 1796688000000,
+          "price_usd": 0.9999724028183563
+        },
+        {
+          "timestamp": 1796774400000,
+          "price_usd": 1.000023301084745
+        },
+        {
+          "timestamp": 1796860800000,
+          "price_usd": 1.000046319427483
+        },
+        {
+          "timestamp": 1796947200000,
+          "price_usd": 0.9998444068497612
+        },
+        {
+          "timestamp": 1796988860000,
+          "price_usd": 1.0000813445271641
+        }
+      ],
+      "source": "CoinGecko Pro API"
+    },
+    {
+      "id": "ethena-staked-usde",
+      "name": "Ethena Staked USDe",
+      "symbol": "SUSDE",
+      "price_now_usd": 1.2626678914273715,
+      "price_change_7d_percent": 0.08351098459758688,
+      "daily_return_stddev_percent": 0.03842745844915556,
+      "observations": 8,
+      "historical_prices": [
+        {
+          "timestamp": 1796428800000,
+          "price_usd": 1.2616143048995259
+        },
+        {
+          "timestamp": 1796515200000,
+          "price_usd": 1.2609315911839771
+        },
+        {
+          "timestamp": 1796601600000,
+          "price_usd": 1.2617423727682766
+        },
+        {
+          "timestamp": 1796688000000,
+          "price_usd": 1.2616358102870395
+        },
+        {
+          "timestamp": 1796774400000,
+          "price_usd": 1.2620095466623507
+        },
+        {
+          "timestamp": 1796860800000,
+          "price_usd": 1.2625414325885274
+        },
+        {
+          "timestamp": 1796947200000,
+          "price_usd": 1.2626430425036779
+        },
+        {
+          "timestamp": 1796988860000,
+          "price_usd": 1.2626678914273715
+        }
+      ],
+      "source": "CoinGecko Pro API"
+    }
+  ],
+  "errors": []
+}

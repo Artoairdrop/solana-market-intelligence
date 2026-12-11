@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Market Intelligence</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#0b1020; --panel:#131c30; --line:#26344d;
+  --muted:#91a1bb; --text:#edf3ff; --green:#35d39a;
+  --red:#ff7185; --yellow:#f4c66a; --blue:#79aaff;
+}
+* { box-sizing:border-box }
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font:15px system-ui,-apple-system,Segoe UI,sans-serif;
+}
+header {
+  padding:26px 5%; border-bottom:1px solid var(--line);
+  background:#10182a;
+}
+h1 { margin:0; font-size:25px }
+.subtitle { color:var(--muted); margin-top:7px }
+main { max-width:1400px; margin:auto; padding:24px 5% 50px }
+.section-title { margin:28px 0 14px; font-size:18px }
+.grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr));
+  gap:13px;
+}
+.card,.panel {
+  background:var(--panel); border:1px solid var(--line);
+  border-radius:13px; padding:17px;
+}
+.metric { font-size:27px; font-weight:750; margin-top:8px }
+.muted { color:var(--muted); font-size:13px }
+.green { color:var(--green) }
+.red { color:var(--red) }
+.yellow { color:var(--yellow) }
+.blue { color:var(--blue) }
+.columns {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:14px;
+}
+table { width:100%; border-collapse:collapse; font-size:13px }
+th,td {
+  text-align:left; padding:11px 8px;
+  border-bottom:1px solid var(--line); white-space:nowrap;
+}
+th { color:var(--muted); font-weight:600 }
+.table-wrap { overflow-x:auto }
+input,select,button {
+  background:#0c1425; border:1px solid var(--line);
+  color:var(--text); padding:10px 12px; border-radius:8px;
+}
+input { width:min(100%,340px) }
+.controls { display:flex; gap:9px; flex-wrap:wrap; margin-bottom:13px }
+button { cursor:pointer }
+button:hover { border-color:var(--blue) }
+.tag {
+  display:inline-block; padding:4px 7px; border-radius:6px;
+  background:#25334b; font-size:11px; margin:2px;
+}
+.tag.good { color:var(--green) }
+.tag.warn { color:var(--yellow) }
+.tag.bad { color:var(--red) }
+.bar-row {
+  display:grid; grid-template-columns:65px 1fr 65px;
+  gap:8px; align-items:center; margin:13px 0; font-size:12px;
+}
+.bar-bg { background:#26344d; height:9px; border-radius:8px; overflow:hidden }
+.bar { height:100%; border-radius:8px }
+.positive { background:var(--green) }
+.negative { background:var(--red) }
+footer { color:var(--muted); font-size:12px; margin-top:25px; line-height:1.6 }
+.status { color:var(--yellow); margin-top:12px }
+.scope-note { margin-bottom:16px; line-height:1.6 }
+.scope-note p { margin-bottom:0 }
+@media(max-width:600px) {
+  header { padding:20px 5% }
+  h1 { font-size:21px }
+  main { padding-top:17px }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Solana Market Intelligence</h1>
+  <div class="subtitle">Market analytics · Solana mint checks · Historical trends</div>
+  <div class="status" id="status">Memuat laporan...</div>
+</header>
+
+<main>
+  <section class="panel scope-note">
+    <strong>Cakupan data dan metodologi</strong>
+    <p class="muted">
+      Snapshot mencakup aset dari kategori ekosistem Solana CoinGecko.
+      Keanggotaan kategori tidak berarti setiap aset merupakan token
+      native Solana. Pemeriksaan mint hanya memvalidasi alamat akun,
+      pemilik program token, dan struktur mint yang diinisialisasi.
+    </p>
+  </section>
+  <section class="grid" id="metrics"></section>
+
+  <h2 class="section-title">Momentum pasar</h2>
+  <section class="columns">
+    <div class="panel">
+      <h3>Top gainers · 24 jam</h3>
+      <div id="gainers"></div>
+    </div>
+    <div class="panel">
+      <h3>Top losers · 24 jam</h3>
+      <div id="losers"></div>
+    </div>
+  </section>
+
+  <h2 class="section-title">Tren historis · 7 hari</h2>
+  <section class="panel">
+    <div class="controls"><select id="historical-select"></select>
+    <span class="muted" id="historical-info">Memuat...</span></div>
+    <div id="historical-chart"></div>
+  </section>
+  <h2 class="section-title">Ringkasan historis · 20 aset</h2>
+  <section class="panel table-wrap"><table>
+    <thead><tr><th>Aset</th><th>Perubahan 7 hari</th><th>Std. dev. harian</th></tr></thead>
+    <tbody id="historical-table"></tbody>
+  </table></section>
+  <h2 class="section-title">Statistical review watchlist</h2>
+  <section class="panel table-wrap">
+    <table>
+      <thead><tr><th>Aset</th><th>Perubahan</th><th>Deteksi</th></tr></thead>
+      <tbody id="anomalies"></tbody>
+    </table>
+  </section>
+
+  <h2 class="section-title">Eksplorasi aset</h2>
+  <section class="panel">
+    <div class="controls">
+      <input id="search" placeholder="Cari nama atau simbol aset...">
+      <select id="filter">
+        <option value="all">Semua status mint</option>
+        <option value="verified">Mint terverifikasi</option>
+        <option value="not_verified">Belum terverifikasi</option>
+        <option value="native">Aset native</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Aset</th><th>Harga USD</th><th>24 jam</th>
+            <th>Volume USD</th><th>Vol/Cap</th><th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="assets"></tbody>
+      </table>
+    </div>
+    <div class="muted" id="count" style="margin-top:12px"></div>
+  </section>
+
+  <footer>
+    Price data provided by <a href="https://www.coingecko.com/" target="_blank" rel="noopener noreferrer">CoinGecko</a>. Solana account data: Solana mainnet RPC.
+    Universe aset berasal dari kategori ekosistem Solana CoinGecko;
+    aset lintas jaringan atau wrapped asset dapat termasuk.
+    Pemeriksaan mint bukan audit keamanan token dan tidak membuktikan
+    legitimasi, likuiditas, atau bebas risiko.
+    Data historis adalah harga pasar agregat CoinGecko, bukan harga
+    oracle on-chain Solana. Snapshot ini bukan rekomendasi investasi.
+    Rasio volume/market cap bukan ukuran likuiditas langsung.
+    Outlier statistik adalah sinyal tinjauan, bukan bukti manipulasi
+    atau penipuan.
+    <div id="generated"></div>
+  </footer>
+</main>
+
+<script>
+let data;
+
+const el = id => document.getElementById(id);
+
+// Escape semua data eksternal sebelum dimasukkan ke HTML.
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function safeFixed(value, digits) {
+  const number = Number(value);
+  return value == null || !Number.isFinite(number)
+    ? "N/A"
+    : number.toFixed(digits);
+}
+const fmt = (v, digits=2) =>
+  v == null || !Number.isFinite(Number(v)) ? "N/A" :
+  Number(v).toLocaleString("en-US",{maximumFractionDigits:digits});
+const money = v => {
+  if (v == null || !Number.isFinite(Number(v))) return "N/A";
+  const n = Number(v);
+  const digits = Math.abs(n) < 0.000001 ? 12 :
+    Math.abs(n) < 0.01 ? 10 :
+    Math.abs(n) < 1 ? 6 : 2;
+  return "$" + n.toLocaleString("en-US", {
+    maximumFractionDigits: digits
+  });
+};
+const pct = v => v == null ? "N/A" : fmt(v) + "%";
+
+function metric(label,value,detail="") {
+  return `<div class="card"><div class="muted">${escapeHTML(label)}</div>
+    <div class="metric">${escapeHTML(value)}</div><div class="muted">${escapeHTML(detail)}</div></div>`;
+}
+
+function bars(target, rows, positive) {
+  rows = Array.isArray(rows) ? rows : [];
+  const max = Math.max(1,...rows.map(a=>Math.abs(Number(a.change_24h_percent)||0)));
+  el(target).innerHTML = rows.map(a => {
+    const raw = Number(a.change_24h_percent);
+    const v = Number.isFinite(raw) ? raw : 0;
+    const width = Math.max(2,Math.abs(v)/max*100);
+    return `<div class="bar-row">
+      <strong>${escapeHTML(a.symbol)}</strong>
+      <div class="bar-bg"><div class="bar ${positive?'positive':'negative'}"
+      style="width:${width}%"></div></div>
+      <span>${pct(v)}</span></div>`;
+  }).join("");
+}
+
+function renderAnomalies() {
+  const rows = data.anomaly_watchlist || [];
+  el("anomalies").innerHTML = rows.map(a => `
+    <tr><td><strong>${escapeHTML(a.name)} (${escapeHTML(a.symbol)})</strong></td>
+    <td>${pct(a.change_24h_percent)}</td>
+    <td>${(Array.isArray(a.anomaly_flags) ? a.anomaly_flags : []).map(f=>`<span class="tag warn">${escapeHTML(f)}</span>`).join(" · ")}</td></tr>
+  `).join("") || `<tr><td colspan="3">Tidak ada anomali.</td></tr>`;
+}
+
+function renderAssets() {
+  const q = el("search").value.toLowerCase().trim();
+  const filter = el("filter").value;
+  const rows = data.assets.filter(a => {
+    const match = (a.name+" "+a.symbol).toLowerCase().includes(q);
+    const status = a.mint_status;
+    const pass = filter==="all" ||
+      (filter==="verified" && status==="verified") ||
+      (filter==="not_verified" && status==="not_verified") ||
+      (filter==="native" && status==="native_asset_no_mint_required");
+    return match && pass;
+  });
+
+  el("assets").innerHTML = rows.map(a => {
+    const status = a.mint_status;
+    const label = status==="verified" ? "MINT CHECK PASSED" :
+      status==="native_asset_no_mint_required" ? "NATIVE" : "UNVERIFIED";
+    const cls = status==="verified" ? "good" :
+      status==="native_asset_no_mint_required" ? "blue" : "bad";
+    const change = a.change_24h_percent;
+    return `<tr>
+      <td><strong>${escapeHTML(a.name)}</strong> <span class="muted">${escapeHTML(a.symbol)}</span></td>
+      <td>${money(a.price_usd)}</td>
+      <td class="${change>0?'green':change<0?'red':''}">${pct(change)}</td>
+      <td>${money(a.volume_24h_usd)}</td>
+      <td>${a.volume_market_cap_ratio==null?"N/A":pct(a.volume_market_cap_ratio*100)}</td>
+      <td><span class="tag ${cls}">${label}</span></td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="6">Tidak ada aset yang cocok.</td></tr>`;
+
+  el("count").textContent = `Menampilkan ${rows.length} dari ${data.assets.length} aset`;
+}
+
+let historicalData = null;
+function renderHistorical() {
+  const assets = historicalData.assets || [];
+  const select = document.getElementById("historical-select");
+  select.innerHTML = assets.map(a => "<option value=\"" + escapeHTML(a.id) + "\">" + escapeHTML(a.name) + " (" + escapeHTML(a.symbol) + ")</option>").join("");
+  document.getElementById("historical-table").innerHTML = assets.map(a =>
+    "<tr><td>" + escapeHTML(a.name) + " (" + escapeHTML(a.symbol) + ")</td><td>" + safeFixed(a.price_change_7d_percent, 2) + (a.price_change_7d_percent == null || !Number.isFinite(Number(a.price_change_7d_percent)) ? "" : "%") + "</td><td>" + safeFixed(a.daily_return_stddev_percent, 3) + (a.daily_return_stddev_percent == null || !Number.isFinite(Number(a.daily_return_stddev_percent)) ? "" : "%") + "</td></tr>"
+  ).join("");
+  drawHistorical();
+}
+function drawHistorical() {
+  const assets = Array.isArray(historicalData?.assets) ? historicalData.assets : [];
+  const selectedId = document.getElementById("historical-select").value;
+  const a = assets.find(x => String(x.id) === selectedId);
+  const chart = document.getElementById("historical-chart");
+  const info = document.getElementById("historical-info");
+
+  if (!a || !Array.isArray(a.historical_prices)) {
+    chart.textContent = "Data historis tidak tersedia.";
+    info.textContent = "";
+    return;
+  }
+
+  // Pertahankan setiap observasi sebagai satu objek.
+  const points = a.historical_prices
+    .map(point => ({ price: Number(point.price_usd) }))
+    .filter(point => Number.isFinite(point.price));
+
+  if (!points.length) {
+    chart.textContent = "Tidak ada titik harga valid untuk grafik.";
+    info.textContent = "";
+    return;
+  }
+
+  const vals = points.map(point => point.price);
+  const lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
+  const pts = points.map((point, i) =>
+    (12 + i * 676 / Math.max(1, points.length - 1)) + "," +
+    (190 - (point.price - lo) / span * 165)
+  ).join(" ");
+
+  chart.innerHTML = "<svg viewBox=\"0 0 700 210\" width=\"100%\"><polyline points=\"" + pts + "\" fill=\"none\" stroke=\"#79aaff\" stroke-width=\"3\"/></svg>";
+  info.textContent = String(a.name ?? "Aset") + " · 7 hari: " +
+    safeFixed(a.price_change_7d_percent, 2) +
+    (a.price_change_7d_percent == null || !Number.isFinite(Number(a.price_change_7d_percent)) ? "" : "%");
+}
+async function start() {
+  try {
+    const response = await fetch("./data/solana-market-analysis.json");
+    if (!response.ok) throw new Error("HTTP "+response.status);
+    data = await response.json();
+    const hr = await fetch("./data/solana-historical-analysis.json");
+    if (!hr.ok) throw new Error("Historical HTTP " + hr.status);
+    historicalData = await hr.json();
+    renderHistorical();
+    const s = data.summary;
+
+    el("metrics").innerHTML = [
+      metric("Total aset",s.total_assets,"Aset dalam snapshot"),
+      metric("Mint check passed",s.verified_mints,"Owner program dan struktur mint lolos"),
+      metric("Belum terverifikasi",s.unverified_mints,"Perlu pemeriksaan"),
+      metric("Aset native",s.native_assets_no_mint_required||0,"Tidak memerlukan mint SPL"),
+      metric("Naik 24 jam",s.positive_24h,"Aset"),
+      metric("Turun 24 jam",s.negative_24h,"Aset"),
+      metric("Outlier statistik",s.unusual_assets,"Perlu tinjauan lebih lanjut"),
+      metric("Median perubahan",pct(s.median_24h_change_percent),"24 jam")
+    ].join("");
+
+    bars("gainers",data.top_gainers,true);
+    bars("losers",data.top_losers,false);
+    renderAnomalies();
+    renderAssets();
+
+    el("status").textContent = "Laporan berhasil dimuat · "+data.assets.length+" aset";
+    el("generated").textContent = "Waktu analisis: "+data.generated_at;
+  } catch(e) {
+    el("status").textContent = "Gagal memuat laporan: "+e.message+
+      ". Pastikan server dijalankan dari folder proyek.";
+  }
+}
+
+el("historical-select").addEventListener("change", drawHistorical);
+el("search").addEventListener("input",()=>data && renderAssets());
+el("filter").addEventListener("change",()=>data && renderAssets());
+start();
+</script>
+</body>
+</html>
