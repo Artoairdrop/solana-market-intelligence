@@ -42,8 +42,19 @@ The video is hosted on YouTube. Confirm its visibility is **Unlisted** or **Publ
 
 ## Demo screenshots
 
-Add 2–4 genuine screenshots of the running dashboard before final submission if the application requests or allows them. Recommended views: market overview, mint verification, statistical review flags, and historical chart. Do not use mock data or screenshots that expose API keys.
+The following screenshots are genuine captures of the running dashboard.
 
+### Market overview
+![Market overview](docs/screenshots/Screenshot_2026-12-11-20-34-31-63_40deb401b9ffe8e1df2f1cc5ba480b12.jpg)
+
+### Asset analysis
+![Asset analysis](docs/screenshots/Screenshot_2026-12-11-20-34-53-56_40deb401b9ffe8e1df2f1cc5ba480b12.jpg)
+
+### Statistical review
+![Statistical review](docs/screenshots/Screenshot_2026-12-11-20-35-00-34_40deb401b9ffe8e1df2f1cc5ba480b12.jpg)
+
+### Historical chart
+![Historical chart](docs/screenshots/Screenshot_2026-12-11-20-35-15-56_40deb401b9ffe8e1df2f1cc5ba480b12.jpg)
 ## Technology
 
 - Node.js
