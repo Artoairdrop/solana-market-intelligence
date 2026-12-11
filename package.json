@@ -11,7 +11,8 @@
     "enrich": "node scripts/enrich-report.js",
     "analyze": "node scripts/analyze-market.js",
     "historical": "node scripts/historical-analysis.js",
-    "dashboard": "node scripts/dashboard-server.js"
+    "dashboard": "node scripts/dashboard-server.js",
+    "test": "node scripts/smoke-test.js"
   },
   "dependencies": {
     "dotenv": "^16.4.7"
