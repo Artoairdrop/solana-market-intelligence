@@ -283,15 +283,40 @@ function renderHistorical() {
   drawHistorical();
 }
 function drawHistorical() {
-  const a = historicalData.assets.find(x => x.id === document.getElementById("historical-select").value);
-  if (!a || !a.historical_prices.length) return;
-  const p = a.historical_prices;
-  const vals = p.map(x => Number(x.price_usd)).filter(Number.isFinite);
-  if (!vals.length) return;
+  const assets = Array.isArray(historicalData?.assets) ? historicalData.assets : [];
+  const selectedId = document.getElementById("historical-select").value;
+  const a = assets.find(x => String(x.id) === selectedId);
+  const chart = document.getElementById("historical-chart");
+  const info = document.getElementById("historical-info");
+
+  if (!a || !Array.isArray(a.historical_prices)) {
+    chart.textContent = "Data historis tidak tersedia.";
+    info.textContent = "";
+    return;
+  }
+
+  // Pertahankan setiap observasi sebagai satu objek.
+  const points = a.historical_prices
+    .map(point => ({ price: Number(point.price_usd) }))
+    .filter(point => Number.isFinite(point.price));
+
+  if (!points.length) {
+    chart.textContent = "Tidak ada titik harga valid untuk grafik.";
+    info.textContent = "";
+    return;
+  }
+
+  const vals = points.map(point => point.price);
   const lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
-  const pts = vals.map((v,i) => (12 + i*676/Math.max(1,vals.length-1)) + "," + (190 - (v-lo)/span*165)).join(" ");
-  document.getElementById("historical-chart").innerHTML = "<svg viewBox=\"0 0 700 210\" width=\"100%\"><polyline points=\"" + pts + "\" fill=\"none\" stroke=\"#79aaff\" stroke-width=\"3\"/></svg>";
-  document.getElementById("historical-info").textContent = a.name + " · 7 hari: " + (a.price_change_7d_percent == null ? "N/A" : a.price_change_7d_percent.toFixed(2) + "%");
+  const pts = points.map((point, i) =>
+    (12 + i * 676 / Math.max(1, points.length - 1)) + "," +
+    (190 - (point.price - lo) / span * 165)
+  ).join(" ");
+
+  chart.innerHTML = "<svg viewBox=\"0 0 700 210\" width=\"100%\"><polyline points=\"" + pts + "\" fill=\"none\" stroke=\"#79aaff\" stroke-width=\"3\"/></svg>";
+  info.textContent = String(a.name ?? "Aset") + " · 7 hari: " +
+    safeFixed(a.price_change_7d_percent, 2) +
+    (a.price_change_7d_percent == null || !Number.isFinite(Number(a.price_change_7d_percent)) ? "" : "%");
 }
 async function start() {
   try {
