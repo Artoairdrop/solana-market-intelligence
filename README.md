@@ -17,6 +17,27 @@ Solana Market Intelligence combines CoinGecko market data with Solana mainnet ac
 - Provides a local dashboard with asset search, filters, charts, and watchlists.
 - Exports JSON and Markdown reports.
 
+
+## How CoinGecko API is used
+
+CoinGecko API is a core data source. The pipeline uses its Solana ecosystem category metadata to discover assets, market endpoints for current price and market metrics, and historical endpoints for seven-day price observations. These data power the dashboard, gainers and losers, market comparisons, and historical analysis.
+
+Market prices are aggregated CoinGecko data, not Solana oracle prices or direct on-chain trades. See the [CoinGecko attribution guide](https://brand.coingecko.com/resources/attribution-guide).
+
+## How Solana is used
+
+The project queries Solana mainnet through JSON-RPC to inspect candidate mint accounts. It checks account ownership against the SPL Token and Token-2022 programs and validates the initialized mint layout. Native SOL is handled separately because it does not have an SPL mint account.
+
+This is an on-chain account check, not a token security audit. It does not prove that a token is legitimate, liquid, safe, or free from malicious authorities.
+
+## Hackathon build scope (December 2026)
+
+The submission build includes the integrated CoinGecko market-data pipeline, Solana mainnet mint-account checks, seven-day historical analysis, the interactive research dashboard, and automated tests. Dashboard XSS regression tests and historical-chart validation were added during this build period.
+
+## Demo screenshots
+
+Add 2–4 genuine screenshots of the running dashboard before submission. Recommended views: market overview, mint verification, statistical review flags, and historical chart. Do not use mock data or screenshots that expose API keys.
+
 ## Technology
 
 - Node.js
