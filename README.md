@@ -34,9 +34,15 @@ This is an on-chain account check, not a token security audit. It does not prove
 
 The submission build includes the integrated CoinGecko market-data pipeline, Solana mainnet mint-account checks, seven-day historical analysis, the interactive research dashboard, and automated tests. Dashboard XSS regression tests and historical-chart validation were added during this build period.
 
+## Demo video
+
+Watch the recorded project walkthrough: [Solana Market Intelligence – Hackathon Demo](https://youtube.com/shorts/Q0bhAOiLzZw).
+
+The video is hosted on YouTube. Confirm its visibility is **Unlisted** or **Public** before submitting so judges can access it; a Private video cannot be viewed by judges.
+
 ## Demo screenshots
 
-Add 2–4 genuine screenshots of the running dashboard before submission. Recommended views: market overview, mint verification, statistical review flags, and historical chart. Do not use mock data or screenshots that expose API keys.
+Add 2–4 genuine screenshots of the running dashboard before final submission if the application requests or allows them. Recommended views: market overview, mint verification, statistical review flags, and historical chart. Do not use mock data or screenshots that expose API keys.
 
 ## Technology
 
