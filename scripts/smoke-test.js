@@ -11,6 +11,7 @@ const required = [
   "scripts/historical-analysis.js",
   "scripts/dashboard-server.js",
   "dashboard/index.html",
+  "scripts/dashboard-security-test.js",
   "docs/ARCHITECTURE.md",
   "docs/METHODOLOGY.md",
   "docs/DEMO.md",
@@ -67,6 +68,20 @@ if (!fs.readFileSync(path.join(root, ".env.example"), "utf8")
   .includes("COINGECKO_API_KEY=")) {
   console.error("CONFIG: API key placeholder missing");
   failed = true;
+}
+
+
+const securityTest = spawnSync(process.execPath, [
+  path.join(root, "scripts/dashboard-security-test.js")
+], { encoding: "utf8" });
+
+if (securityTest.status !== 0) {
+  console.error("DASHBOARD SECURITY TEST FAILED:");
+  console.error(securityTest.stdout || "");
+  console.error(securityTest.stderr || "");
+  failed = true;
+} else {
+  process.stdout.write(securityTest.stdout);
 }
 
 if (failed) process.exit(1);
